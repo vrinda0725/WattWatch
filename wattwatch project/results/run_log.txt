@@ -1,0 +1,13 @@
+{
+  "data_kind": "SIMULATED benchmark",
+  "rows": 5832,
+  "train_rows": 2160,
+  "validation_rows": 720,
+  "test_rows": 2952,
+  "threshold": 0.6378648512478645,
+  "baseline_threshold_pct": 25,
+  "test_start": "2025-05-01 00:00:00",
+  "test_end": "2025-08-31 23:00:00",
+  "manual_review_status": "Not performed; export candidates for independent human review.",
+  "injected_anomaly_hours": 176
+}

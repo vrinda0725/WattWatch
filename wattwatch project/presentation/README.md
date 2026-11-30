@@ -1,0 +1,1 @@
+Suggested 10-slide outline (slides not included in requested ZIP/report deliverables): title/team; problem; official source and scope; 3 exact objectives; simulated data and verification gap; baseline and Isolation Forest; architecture; results; live dashboard; limitations and next steps. Both members must update with actual reviewed contributions and present.

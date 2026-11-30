@@ -1,0 +1,39 @@
+WATTWATCH | MACBOOK M5 (APPLE SILICON)
+CSE276 | G20 | Vrinda
+
+1. Download and extract the complete ZIP with Finder / Archive Utility.
+2. Open the extracted K3P25OR_CSE276_G20_CA1 folder.
+3. Double-click run_pipeline.command. Keep internet enabled on the first run.
+   It automatically downloads uv, Python 3.12 and the required AI libraries
+   into this project's own .runtime and .venv folders. No admin password,
+   manually installed Python, Homebrew or manually typed code is required.
+   Wait for "Pipeline finished successfully". Close the window or press Return.
+4. Double-click run_app.command. Terminal opens a local web server and opens
+   the dashboard in Safari or the default browser. Use the six sidebar pages.
+   Keep Terminal running.
+   Stop the local server using Control+C.
+
+OR simply double-click run_project.command to do both steps automatically.
+
+FOR AN OFFLINE DEMO: open_dashboard.command or app/dashboard.html will open
+the already generated dashboard without Python or internet. This is saved
+output, not a new model run.
+
+If macOS blocks an unfamiliar script, verify you extracted the correct
+project. Open the .command file with Finder's control-click/Open, if available,
+or use System Settings > Privacy & Security > Open Anyway for the specific
+trusted launcher. Do not disable Gatekeeper globally.
+
+If an extraction tool removed execute permissions, in Terminal type chmod +x
+followed by a space, drag the relevant .command file into the Terminal, and
+press Return. Then double-click again. Archive Utility normally preserves
+the executable flag in this ZIP.
+
+First-time setup needs a working internet connection to astral.sh, GitHub
+(Python binaries), and PyPI; later runs reuse local dependencies. Internet
+restriction or macOS permissions can block installation. Do not delete or
+move .runtime/.venv individually. If the folder is moved, the launcher can
+recreate the environment if needed. Windows BAT files are not for Mac.
+
+The supplied data are SIMULATED and not independently verified. See the
+report and README for the outstanding actual-data/review requirements.

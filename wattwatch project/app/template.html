@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WattWatch | Facility Intelligence</title>
+<style>
+:root{--nav:#102b39;--nav2:#173b49;--ink:#173443;--muted:#617786;--teal:#13857e;--line:#dce6e9;--paper:#fff;--bg:#f1f5f6;--orange:#d87530}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:14px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #35bcb4;outline-offset:2px}a{color:var(--teal)}[hidden]{display:none!important}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--nav);color:#fff;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;padding:25px 16px}.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 24px}.logo{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#25ad9c;font-size:27px;font-weight:800;color:white}.brand h1{font-size:22px;margin:0;letter-spacing:-.8px}.brand small{color:#9cb9c4;display:block;font-size:11px}.navtitle{padding:8px 12px;color:#91afb9;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750}.navbutton{display:flex;align-items:center;gap:11px;width:100%;background:transparent;color:#c9dce2;border:0;text-align:left;border-radius:9px;margin:3px 0;padding:11px 12px;font-weight:600;font-size:14px}.navbutton:hover,.navbutton.active{background:var(--nav2);color:white}.navbutton.active{box-shadow:inset 3px 0 #48d3c3}.navicon{width:21px;text-align:center;font-size:17px}.sidefoot{margin-top:auto;border-top:1px solid #345364;padding:16px 9px 0;color:#a9c0c9;font-size:12px}.sidefoot strong{color:#e8f5f5}.workspace{min-width:0}.top{display:flex;justify-content:space-between;align-items:center;padding:18px 34px;border-bottom:1px solid var(--line);background:white;gap:12px}.crumb{font-size:12px;font-weight:650;color:var(--muted)}.kind{border-radius:99px;background:#fff0d8;color:#965015;font-size:11px;font-weight:800;padding:7px 12px;text-transform:uppercase;letter-spacing:.4px;max-width:45%;text-align:center}.main{max-width:1380px;margin:auto;padding:29px 34px 45px}.notice{display:flex;align-items:flex-start;gap:10px;border:1px solid #f2d7ad;background:#fff8ed;color:#905311;border-radius:10px;padding:12px 15px;font-size:12px;margin:0 0 18px}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:21px}.hero h1{font-size:clamp(25px,3.1vw,38px);line-height:1.2;margin:4px 0 6px;letter-spacing:-1.25px}.hero p{color:var(--muted);margin:0}.eyebrow{font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1.4px;text-transform:uppercase}.pill{padding:7px 12px;background:#e2f3ee;color:#167266;border-radius:99px;font-size:12px;font-weight:750;white-space:nowrap}.controls{display:flex;flex-wrap:wrap;gap:13px;align-items:end;margin:0 0 21px;padding:15px 18px;background:#fff;border:1px solid var(--line);border-radius:12px}.controls label,.form label{font-size:11px;color:var(--muted);font-weight:700;display:grid;gap:5px}select,input,textarea{min-width:0;max-width:100%;background:white;border:1px solid #cbd9dc;border-radius:8px;padding:9px 11px;color:var(--ink)}textarea{width:100%;resize:vertical}button.action{border:0;background:var(--teal);color:#fff;border-radius:8px;padding:10px 14px;font-size:13px;font-weight:700}button.action:hover{background:#086e68}button.secondary{border:1px solid #cbd9dc;background:#fff;color:var(--ink);border-radius:8px;padding:9px 13px;font-size:13px;font-weight:650}button.secondary:hover{background:#eaf4f3}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.card,.panel{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px #163e4d08}.card{padding:17px}.card small{font-size:12px;color:var(--muted);font-weight:650}.card b{display:block;font-size:clamp(20px,2.4vw,30px);line-height:1.25;margin:8px 0;letter-spacing:-.65px}.card p{font-size:11px;color:var(--muted);margin:0}.panel{padding:20px;margin:0 0 17px}.panel h2{font-size:18px;margin:0 0 5px;letter-spacing:-.35px}.panel h3{font-size:14px;margin:0 0 7px}.panel>p{font-size:13px;color:var(--muted);margin:0 0 15px}.subgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.chart{display:block;width:100%;height:330px}.shortchart{height:240px}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:4px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.tablewrap{overflow:auto;max-height:490px}table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}th{color:#617786;background:#f3f7f8;text-align:left;font-weight:700;white-space:nowrap}td,th{padding:11px 10px;border-bottom:1px solid #e8eff1;vertical-align:top}td:first-child{white-space:nowrap}td.pos{color:#b75824;font-weight:750}.tablewrap tbody tr:hover{background:#f5faf9}.row{display:flex;flex-wrap:wrap;gap:11px;align-items:end;margin:10px 0 15px}.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}.callout{border-radius:10px;background:#e8f5f2;padding:15px;color:#245f5a;font-size:13px;margin:10px 0}.warning{background:#fff6e8;color:#965512}.model-card{border-left:4px solid var(--teal);padding:15px 17px;background:#f7fbfa;border-radius:9px}.model-card.baseline{border-left-color:#7b91a0}.model-card p{font-size:13px;color:var(--muted);margin:5px 0}.barrow{display:grid;grid-template-columns:110px 1fr 55px;gap:10px;align-items:center;font-size:12px;margin:10px 0}.barbg{height:12px;border-radius:99px;background:#e7eff1;overflow:hidden}.bar{height:100%;border-radius:99px;background:#78909c}.bar.ai{background:var(--teal)}.metricbox{padding:13px 0;border-bottom:1px solid var(--line)}.metricbox:last-child{border:0}.metricbox h3{margin:0 0 4px}.steps{padding-left:21px;color:var(--muted);font-size:13px}.steps li{padding:5px 0}.form{display:grid;gap:11px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.reviewdetail{padding:13px;background:#f1f8f7;border-radius:9px;font-size:13px;margin:10px 0;white-space:pre-line}.status{min-height:20px;font-size:12px;color:var(--teal);font-weight:650}.badge{display:inline-block;background:#e7f3ef;color:#187066;border-radius:99px;padding:3px 8px;font-weight:650;font-size:11px}.badge.warn{background:#fff1dc;color:#9b5719}.foot{color:var(--muted);font-size:11px;margin:25px 0 0;text-align:center}.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.flow span{padding:10px 13px;background:#e8f5f2;border:1px solid #d3e8e3;border-radius:8px;font-size:12px;font-weight:650}.flow b{font-size:16px;color:#92a7a8}
+@media(max-width:1050px){.shell{grid-template-columns:205px 1fr}.main{padding:22px}.top{padding:15px 22px}.kpis{grid-template-columns:repeat(2,1fr)}.subgrid,.three{grid-template-columns:1fr}.sidebar{padding:20px 10px}}
+@media(max-width:680px){.shell{display:block}.sidebar{height:auto;position:static;padding:15px}.brand{padding-bottom:10px}.navtitle,.sidefoot{display:none}.nav{display:grid;grid-template-columns:1fr 1fr;gap:2px}.navbutton{font-size:12px;padding:8px}.main{padding:17px}.top{padding:12px 16px}.hero{align-items:flex-start;flex-direction:column}.controls{padding:12px}.formgrid{grid-template-columns:1fr}.panel{padding:15px}.chart{height:270px}td,th{padding:9px 8px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">W</div><div><h1>WattWatch</h1><small>FACILITY INTELLIGENCE</small></div></div>
+  <div class="navtitle">Workspace</div>
+  <nav class="nav" aria-label="Dashboard pages">
+    <button id="nav-overview" class="navbutton active" type="button"><span class="navicon">▦</span> Overview</button>
+    <button id="nav-energy" class="navbutton" type="button"><span class="navicon">⌁</span> Energy Analysis</button>
+    <button id="nav-anomalies" class="navbutton" type="button"><span class="navicon">⚠</span> Anomaly Detection</button>
+    <button id="nav-comparison" class="navbutton" type="button"><span class="navicon">▥</span> Model Comparison</button>
+    <button id="nav-review" class="navbutton" type="button"><span class="navicon">☑</span> Manual Verification</button>
+    <button id="nav-about" class="navbutton" type="button"><span class="navicon">ⓘ</span> About Project</button>
+  </nav>
+  <div class="sidefoot"><strong>CSE276 · Group G20</strong><br>Vrinda<br>Educational AI prototype</div>
+</aside>
+<div class="workspace">
+<header class="top"><div class="crumb">WattWatch &nbsp; / &nbsp; <span id="breadcrumb">Overview</span></div><span class="kind" id="kind"></span></header>
+<main class="main">
+<div class="notice"><strong>DATA NOTE</strong><span id="notice"></span></div>
+<div class="hero"><div><div id="section-eyebrow" class="eyebrow">Facility monitoring</div><h1 id="section-title">Energy overview</h1><p id="section-description">Monitor consumption and detect unusual behavior.</p></div><span class="pill" id="period-label"></span></div>
+<div class="controls" id="controls">
+<label>Detection method<select id="model"><option value="if">Isolation Forest</option><option value="baseline">Fixed 25% deviation rule</option></select></label>
+<label>Start date<input type="date" id="start"></label><label>End date<input type="date" id="end"></label><button class="secondary" id="reset" type="button">Reset dates</button>
+</div>
+<div id="page-overview" class="page">
+<div class="kpis">
+<div class="card"><small>Visible hours</small><b id="hours"></b><p>Readings in selected period</p></div>
+<div class="card"><small>Alert hours</small><b id="flags"></b><p>Selected detector</p></div>
+<div class="card"><small>Total consumption</small><b id="sum"></b><p>Hourly interval energy</p></div>
+<div class="card"><small>Flag rate</small><b id="rate"></b><p>Alerts / visible hours</p></div>
+</div>
+<div class="subgrid">
+<section class="panel"><h2>Daily energy consumption</h2><p>Daily totals for the selected test period. Partial days are possible.</p><canvas id="overview-chart" class="chart shortchart" aria-label="Daily energy consumption chart"></canvas><div class="legend"><span><i class="dot" style="background:#13857e"></i>Daily consumption</span></div></section>
+<section class="panel"><h2>Detection at a glance</h2><p>Compare flagged hours within the same date range.</p><div id="overview-bars"></div><div class="callout">An alert is a reason to investigate, not proof of a fault.</div><button class="action" id="go-anomalies" type="button">Explore detected anomalies</button></section>
+</div>
+<section class="panel"><h2>Most recent alerts</h2><p>Recent flags for the selected detector; open Anomaly Detection for the full list.</p><div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Consumption</th><th>Deviation</th><th>Diagnostic clue</th></tr></thead><tbody id="recent-rows"></tbody></table></div></section>
+</div>
+
+<div id="page-energy" class="page" hidden>
+<div class="three">
+<div class="card"><small>Mean hourly consumption</small><b id="mean"></b></div>
+<div class="card"><small>Peak hourly reading</small><b id="peak"></b></div>
+<div class="card"><small>Mean absolute deviation</small><b id="mad"></b></div>
+</div>
+<section class="panel" style="margin-top:16px"><h2>Energy trend and expected profile</h2><p>Observed hourly energy alongside the training-only median for the corresponding weekday and hour.</p><canvas id="chart" class="chart" aria-label="Energy usage chart with anomaly markers"></canvas><div class="legend"><span><i class="dot" style="background:#13857e"></i>Observed input</span><span><i class="dot" style="background:#9aabb6"></i>Expected profile</span><span><i class="dot" style="background:#e45b38"></i>Alert</span></div></section>
+<section class="panel"><h2>Daily consumption</h2><p>Aggregate hourly input in the selected date range.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Observed kWh</th><th>Expected kWh</th><th>Alert hours</th></tr></thead><tbody id="daily-rows"></tbody></table></div></section>
+</div>
+
+<div id="page-anomalies" class="page" hidden>
+<div class="three"><div class="card"><small>Flagged hours</small><b id="anomaly-count"></b></div><div class="card"><small>High consumption flags</small><b id="high-count"></b></div><div class="card"><small>Low consumption flags</small><b id="low-count"></b></div></div>
+<section class="panel" style="margin-top:16px"><h2>Flagged periods and diagnostic clues</h2><p>Inspect severity-ranked hours. Diagnostic clues are heuristic explanations, not verified equipment diagnoses.</p><div class="row"><label>Sort <select id="sort"><option value="score">Severity (high first)</option><option value="time">Most recent first</option><option value="deviation">Largest absolute deviation</option></select></label><label>Direction <select id="direction"><option value="all">All flags</option><option value="high">Above expected</option><option value="low">Below expected</option></select></label><button class="action" id="download" type="button">Export filtered alerts CSV</button></div><p id="alert-table-count" class="small"></p><div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Observed kWh</th><th>Expected kWh</th><th>Deviation</th><th>Score</th><th>Diagnostic clue</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+<div class="callout">Next step: independently inspect the candidate queue in Manual Verification.</div>
+</div>
+
+<div id="page-comparison" class="page" hidden>
+<div class="subgrid"><div class="panel"><div class="model-card baseline"><h3>Baseline · fixed deviation rule</h3><p>Flags readings whose absolute percentage deviation is at least 25% of the expected time-of-week profile.</p></div></div><div class="panel"><div class="model-card"><h3>AI · Isolation Forest</h3><p>Unsupervised isolation-tree ensemble using current, previous-hour and trailing deviation features.</p></div></div></div>
+<section class="panel"><h2>Benchmark metrics</h2><p>Whole held-out test interval. Independent of the dashboard date filters.</p><div id="eval" class="tablewrap"></div><div class="callout warning">Lead time uses a hypothetical 24-hour review reference minus first detection delay on detected injected events. It is not a measured real-world warning time.</div></section>
+<div class="subgrid"><section class="panel"><h2>Metric comparison</h2><p>Bars compare the methods on the same simulated benchmark.</p><div id="metric-bars"></div></section><section class="panel"><h2>Confusion counts</h2><p>Only available when evaluation labels exist.</p><div id="confusion" class="tablewrap"></div></section></div>
+</div>
+
+<div id="page-review" class="page" hidden>
+<div class="kpis"><div class="card"><small>Candidate hours</small><b id="candidate-count"></b></div><div class="card"><small>Reviewed in this session</small><b id="reviewed-count">0</b></div><div class="card"><small>Marked anomaly</small><b id="review-anomaly">0</b></div><div class="card"><small>Marked uncertain</small><b id="review-uncertain">0</b></div></div>
+<div class="subgrid">
+<section class="panel"><h2>Review an individual candidate</h2><p>Choose a candidate, check independent evidence such as maintenance records, then enter your judgment. No labels are prefilled.</p><div class="form"><label>Candidate timestamp<select id="review-candidate"></select></label><div class="reviewdetail" id="review-detail"></div><div class="formgrid"><label>Assessment<select id="review-label"><option value="">Choose assessment</option><option value="normal">Normal</option><option value="anomaly">Anomaly</option><option value="uncertain">Uncertain</option></select></label><label>Reviewer<input id="reviewer" placeholder="Reviewer name" autocomplete="off"></label></div><label>Independent evidence / observation<textarea id="review-note" rows="3" placeholder="Describe meter records, equipment evidence or technician observations."></textarea></label><div class="row"><button class="action" id="save-review" type="button">Save review in session</button><button class="secondary" id="clear-review" type="button">Clear selected review</button></div><div id="review-status" class="status" role="status"></div></div></section>
+<section class="panel"><h2>Verification workflow</h2><ol class="steps"><li>Candidate set includes both models' top 50 and all thresholded alerts.</li><li>Inspect independent evidence; mark normal, anomaly or uncertain.</li><li>Export the review CSV before refreshing or closing the browser.</li><li>Run <code>src/review.py</code> with the saved CSV to calculate reviewed Precision@K only when the top-K labels are complete.</li></ol><button class="action" id="review" type="button">Export verification CSV</button><div class="callout warning">No field verification has been performed. Simulated event annotations do not prove physical faults. Reviews are temporary until exported.</div></section>
+</div>
+<section class="panel"><h2>Candidate queue preview</h2><p>Chronological queue; no injected labels or model identity are shown. Use the selector to assess any candidate.</p><div class="tablewrap"><table><thead><tr><th>Timestamp</th><th>Observed kWh</th><th>Expected kWh</th><th>Assessment</th><th>Reviewer</th></tr></thead><tbody id="candidate-rows"></tbody></table></div></section>
+</div>
+
+<div id="page-about" class="page" hidden>
+<section class="panel"><div class="eyebrow">CSE276 · Artificial Intelligence · CA-1</div><h2 style="font-size:23px">Anomalous Energy Usage Detection for Fault and Waste</h2><p>WattWatch is an educational facility-monitoring prototype inspired by the DrivenData Power Laws challenge.</p><table><tbody><tr><th>Vrinda</th><td>12518126 · RK3P25ORB38</td></tr><tr><th>Section / Group</th><td>K3P25OR / G20</td></tr></tbody></table></section>
+<section class="panel"><h2>Project pipeline</h2><div class="flow"><span>Hourly data</span><b>→</b><span>Preprocessing</span><b>→</b><span>Baseline + Isolation Forest</span><b>→</b><span>Evaluation</span><b>→</b><span>Dashboard</span></div><p style="margin-top:13px">Training, validation and testing are chronologically separated. Anomaly labels are excluded from the model inputs.</p><div id="split-table"></div></section>
+<section class="panel"><h2>Official objectives</h2><ol class="steps"><li>Build a detection system that flags abnormal consumption periods without labels and explains the flag.</li><li>Produce an anomaly detector with precision on manually verified flags.</li><li>Report precision at top-K flags, detection lead time, false alarms per month.</li></ol><h3>Current limitations</h3><p>Simulated energy benchmark; real competition data and independent verification are not included. Lead-time comparison uses a hypothetical reference. Aggregate consumption does not diagnose the faulty equipment.</p><a href="https://www.drivendata.org/competitions/52/anomaly-detection-electricity/" target="_blank" rel="noopener">Official problem source: DrivenData Power Laws</a></section>
+</div>
+<div class="foot">WattWatch · Group G20 · Educational monitoring prototype · Not a safety-critical control system</div>
+</main></div></div>
+
+<script>
+const DATA=__PAYLOAD__;
+const el=id=>document.getElementById(id), m=DATA.metrics, all=DATA.rows;
+const PAGE_META={
+ overview:['Overview','Facility monitoring','Energy overview','Monitor consumption and compare the detectors across any selected period.'],
+ energy:['Energy Analysis','Consumption analytics','Energy analysis','Explore hourly patterns, expected energy and daily consumption.'],
+ anomalies:['Anomaly Detection','Alert investigation','Anomaly detection','Inspect flagged readings with severity scores and diagnostic clues.'],
+ comparison:['Model Comparison','Evaluation','Model comparison','Compare the required baseline with the unsupervised AI detector.'],
+ review:['Manual Verification','Independent evaluation','Manual verification','Record evidence-based review decisions without inventing labels.'],
+ about:['About Project','Project information','About WattWatch','Course objectives, methods, data and limitations.']
+};
+let current='overview', visible=[], flags=[], filteredFlags=[], daily=[];
+const min=all[0].timestamp.slice(0,10),max=all.at(-1).timestamp.slice(0,10);
+el('kind').textContent=m.data_kind;el('notice').textContent=m.data_kind.startsWith('SIMULATED')?'Simulated hourly readings with injected faults. No real facility or technician verification has been completed.':'User-provided CSV. Confirm provenance and obtain independent review; no synthetic evaluation is shown.';
+el('period-label').textContent=min+' → '+max;
+el('start').value=min;el('end').value=max;
+el('start').min=el('end').min=min;el('start').max=el('end').max=max;
+const fmt=(x,n=1)=>Number.isFinite(x)?x.toLocaleString('en-US',{maximumFractionDigits:n,minimumFractionDigits:n}):'N/A';
+const num=x=>x.toLocaleString('en-US');
+const pct=x=>fmt(x,1)+'%';
+const mean=(arr,key)=>arr.length?arr.reduce((a,r)=>a+r[key],0)/arr.length:0;
+function addRow(target,values){let tr=document.createElement('tr');for(let v of values){let td=document.createElement('td');td.textContent=String(v??'');tr.append(td)}target.append(tr)}
+function renderTable(id,rows,empty='No records for this selection.'){let t=el(id);t.replaceChildren();rows.forEach(r=>addRow(t,r));if(!rows.length)addRow(t,[empty])}
+function navigate(page){if(!PAGE_META[page])return;current=page;
+ Object.keys(PAGE_META).forEach(p=>{el('page-'+p).hidden=p!==page;el('nav-'+p).className='navbutton'+(p===page?' active':'');el('nav-'+p).setAttribute('aria-current',p===page?'page':'false')});
+ let [label,eyebrow,title,desc]=PAGE_META[page];el('breadcrumb').textContent=label;el('section-eyebrow').textContent=eyebrow;el('section-title').textContent=title;el('section-description').textContent=desc;
+ el('controls').hidden=!['overview','energy','anomalies'].includes(page);
+ draw();
+}
+for(let p of Object.keys(PAGE_META))el('nav-'+p).onclick=()=>navigate(p);
+el('go-anomalies').onclick=()=>navigate('anomalies');
+function seriesChart(id,rows,keys,flagKey=null){
+ let c=el(id),d=window.devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;if(w<80||h<80)return;
+ c.width=w*d;c.height=h*d;let ctx=c.getContext('2d');ctx.scale(d,d);
+ let pad=54,pw=w-pad-18,ph=h-56,hi=rows.reduce((a,r)=>Math.max(a,...keys.map(k=>r[k[0]])),10)*1.05;
+ let px=i=>pad+pw*i/Math.max(1,rows.length-1),py=v=>15+ph*(1-v/hi);
+ ctx.font='11px system-ui';ctx.fillStyle='#627384';
+ for(let j=0;j<=4;j++){let val=hi*j/4,y=py(val);ctx.strokeStyle='#e5edef';ctx.beginPath();ctx.moveTo(pad,y);ctx.lineTo(w-18,y);ctx.stroke();ctx.fillText(Math.round(val).toLocaleString('en-US'),4,y+4)}
+ if(!rows.length){ctx.fillText('No readings in the selected period',pad,40);return}
+ for(let [key,color] of keys){ctx.strokeStyle=color;ctx.lineWidth=key==='expected'?1.4:1.8;ctx.beginPath();rows.forEach((r,i)=>i?ctx.lineTo(px(i),py(r[key])):ctx.moveTo(px(i),py(r[key])));ctx.stroke()}
+ if(flagKey){ctx.fillStyle='#e45b38';rows.forEach((r,i)=>{if(r[flagKey]){ctx.beginPath();ctx.arc(px(i),py(r.kwh),2.5,0,Math.PI*2);ctx.fill()}})}
+ ctx.fillStyle='#526777';ctx.fillText('kWh',4,11);ctx.fillText(rows[0].timestamp.slice(0,10),pad,h-12);ctx.textAlign='right';ctx.fillText(rows.at(-1).timestamp.slice(0,10),w-18,h-12);ctx.textAlign='left';
+}
+function barPair(a,b,unit=''){const max=Math.max(a,b,0.01);return '<div class="barrow"><span>Baseline</span><div class="barbg"><div class="bar" style="width:'+100*a/max+'%"></div></div><strong>'+fmt(a,unit==='%'?1:Number.isInteger(a)?0:2)+unit+'</strong></div><div class="barrow"><span>Isolation Forest</span><div class="barbg"><div class="bar ai" style="width:'+100*b/max+'%"></div></div><strong>'+fmt(b,unit==='%'?1:Number.isInteger(b)?0:2)+unit+'</strong></div>'}
+function aggregate(rows,model){let by=new Map();for(let r of rows){let k=r.timestamp.slice(0,10);if(!by.has(k))by.set(k,{timestamp:k,kwh:0,expected:0,flags:0});let a=by.get(k);a.kwh+=r.kwh;a.expected+=r.expected;a.flags+=r[model+'_flag']?1:0}return [...by.values()]}
+function draw(){
+ let model=el('model').value;
+ visible=all.filter(r=>r.timestamp.slice(0,10)>=el('start').value&&r.timestamp.slice(0,10)<=el('end').value);
+ flags=visible.filter(r=>r[model+'_flag']);daily=aggregate(visible,model);
+ el('hours').textContent=num(visible.length);el('flags').textContent=num(flags.length);el('sum').textContent=num(Math.round(visible.reduce((a,r)=>a+r.kwh,0)))+' kWh';el('rate').textContent=pct(100*flags.length/Math.max(1,visible.length));
+ el('overview-bars').innerHTML=barPair(visible.filter(r=>r.baseline_flag).length,visible.filter(r=>r.if_flag).length);
+ renderTable('recent-rows',flags.slice().sort((a,b)=>b.timestamp.localeCompare(a.timestamp)).slice(0,5).map(r=>[r.timestamp,fmt(r.kwh,2)+' kWh',pct(r.pct_deviation),r.explanation]));
+ el('mean').textContent=visible.length?fmt(mean(visible,'kwh'),2)+' kWh':'N/A';
+ el('peak').textContent=visible.length?fmt(visible.reduce((a,r)=>Math.max(a,r.kwh),0),2)+' kWh':'N/A';
+ el('mad').textContent=visible.length?pct(visible.reduce((a,r)=>a+Math.abs(r.pct_deviation),0)/visible.length):'N/A';
+ renderTable('daily-rows',daily.map(r=>[r.timestamp,fmt(r.kwh,2),fmt(r.expected,2),num(r.flags)]));
+ el('anomaly-count').textContent=num(flags.length);el('high-count').textContent=num(flags.filter(r=>r.pct_deviation>0).length);el('low-count').textContent=num(flags.filter(r=>r.pct_deviation<0).length);
+ let direction=el('direction').value;filteredFlags=flags.filter(r=>direction==='all'||(direction==='high'?r.pct_deviation>0:r.pct_deviation<0));
+ let sort=el('sort').value;filteredFlags.sort((a,b)=>sort==='time'?b.timestamp.localeCompare(a.timestamp):sort==='deviation'?Math.abs(b.pct_deviation)-Math.abs(a.pct_deviation):b[model+'_score']-a[model+'_score']);
+ el('alert-table-count').textContent=num(filteredFlags.length)+' matching flags; showing up to 300. Export includes all matching flags.';
+ renderTable('rows',filteredFlags.slice(0,300).map(r=>[r.timestamp,fmt(r.kwh,2),fmt(r.expected,2),pct(r.pct_deviation),fmt(r[model+'_score'],model==='if'?4:2),r.explanation]));
+ if(current==='overview')seriesChart('overview-chart',daily,[['kwh','#13857e']]);
+ if(current==='energy')seriesChart('chart',visible,[['expected','#9aabb6'],['kwh','#13857e']],model+'_flag');
+}
+function dl(name,rows,cols){let quote=x=>'"'+String(x??'').replaceAll('"','""')+'"';let csv=[cols.join(','),...rows.map(r=>cols.map(k=>quote(r[k])).join(','))].join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('download').onclick=()=>dl('visible_alerts.csv',filteredFlags,['timestamp','kwh','expected','pct_deviation','explanation']);
+el('reset').onclick=()=>{el('start').value=min;el('end').value=max;draw()};['model','start','end','sort','direction'].forEach(i=>el(i).onchange=draw);window.onresize=draw;
+if(m.models){
+ let entries=Object.entries(m.models), b=m.models.Baseline,a=m.models['Isolation Forest'];
+ let t='<table><thead><tr><th>Model</th><th>Precision@50</th><th>Alert precision</th><th>Recall</th><th>False alarms/month</th><th>Events detected</th><th>Mean delay (h)</th><th>Lead vs 24h (h)</th></tr></thead><tbody>';
+ for(let [n,v] of entries)t+='<tr><td>'+n+'</td><td>'+fmt(v.precision_at_k*100,1)+'%</td><td>'+fmt(v.flag_precision*100,1)+'%</td><td>'+fmt(v.recall*100,1)+'%</td><td>'+fmt(v.false_alarms_per_month,2)+'</td><td>'+v.events_detected+'/'+v.events_total+'</td><td>'+fmt(v.mean_delay_hours,2)+'</td><td>'+fmt(v.mean_lead_vs_24h_review_hours,2)+'</td></tr>';
+ el('eval').innerHTML=t+'</tbody></table>';
+ el('metric-bars').innerHTML='<div class="metricbox"><h3>Precision@50 · higher is better</h3>'+barPair(b.precision_at_k*100,a.precision_at_k*100,'%')+'</div><div class="metricbox"><h3>Recall · higher is better</h3>'+barPair(b.recall*100,a.recall*100,'%')+'</div><div class="metricbox"><h3>False alarms/month · lower is better</h3>'+barPair(b.false_alarms_per_month,a.false_alarms_per_month)+'</div>';
+ el('confusion').innerHTML='<table><thead><tr><th>Model</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th></tr></thead><tbody>'+entries.map(([n,v])=>'<tr><td>'+n+'</td><td>'+v.tp+'</td><td>'+v.fp+'</td><td>'+v.fn+'</td><td>'+v.tn+'</td></tr>').join('')+'</tbody></table>';
+}else{
+ for(let id of ['eval','metric-bars','confusion'])el(id).textContent='Ground truth unavailable. No benchmark metrics are reported for this user-provided CSV.';
+}
+el('split-table').innerHTML='<table><thead><tr><th>Partition</th><th>Hours</th></tr></thead><tbody><tr><td>Training</td><td>'+num(m.train_rows)+'</td></tr><tr><td>Validation</td><td>'+num(m.validation_rows)+'</td></tr><tr><td>Test</td><td>'+num(m.test_rows)+'</td></tr></tbody></table>';
+const candidateIds=new Set([...all.slice().sort((a,b)=>b.if_score-a.if_score).slice(0,50),...all.slice().sort((a,b)=>b.baseline_score-a.baseline_score).slice(0,50),...all.filter(r=>r.if_flag||r.baseline_flag)].map(r=>r.timestamp));
+const candidates=all.filter(r=>candidateIds.has(r.timestamp)),reviews=new Map();
+for(let r of candidates){let o=document.createElement('option');o.value=r.timestamp;o.textContent=r.timestamp;el('review-candidate').append(o)}
+if(candidates.length)el('review-candidate').value=candidates[0].timestamp;
+function loadReview(){let timestamp=el('review-candidate').value,r=candidates.find(r=>r.timestamp===timestamp),saved=reviews.get(timestamp);
+ el('review-detail').textContent=r?'Observed: '+fmt(r.kwh,2)+' kWh  |  Expected: '+fmt(r.expected,2)+' kWh\n'+r.explanation:'No candidate available.';
+ el('review-label').value=saved?saved.review_label:'';el('reviewer').value=saved?saved.reviewer:'';el('review-note').value=saved?saved.review_note:'';
+}
+function renderReview(){let values=[...reviews.values()];el('candidate-count').textContent=num(candidates.length);el('reviewed-count').textContent=num(values.length);el('review-anomaly').textContent=num(values.filter(r=>r.review_label==='anomaly').length);el('review-uncertain').textContent=num(values.filter(r=>r.review_label==='uncertain').length);
+ renderTable('candidate-rows',candidates.map(r=>{let v=reviews.get(r.timestamp);return[r.timestamp,fmt(r.kwh,2),fmt(r.expected,2),v?v.review_label:'Not reviewed',v?v.reviewer:'—']}));
+}
+el('review-candidate').onchange=()=>{el('review-status').textContent='';loadReview()};
+el('save-review').onclick=()=>{let t=el('review-candidate').value,l=el('review-label').value,u=el('reviewer').value.trim(),n=el('review-note').value.trim();if(!candidateIds.has(t)||!['normal','anomaly','uncertain'].includes(l)||!u||!n){el('review-status').textContent='Choose a valid candidate and provide assessment, reviewer and independent evidence.';return}reviews.set(t,{review_label:l,reviewer:u,review_note:n});renderReview();el('review-status').textContent='Saved in this browser session. Export the CSV before closing.'}
+el('clear-review').onclick=()=>{reviews.delete(el('review-candidate').value);loadReview();renderReview();el('review-status').textContent='Selected candidate review cleared.'};
+el('review').onclick=()=>dl(reviews.size?'reviewed.csv':'review_candidates.csv',candidates.map(r=>({...r,...(reviews.get(r.timestamp)||{})})),['timestamp','kwh','expected','explanation','review_label','reviewer','review_note']);
+loadReview();renderReview();navigate('overview');
+</script>
+</body></html>
